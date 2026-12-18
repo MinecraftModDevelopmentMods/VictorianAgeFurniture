@@ -30,16 +30,18 @@ tasks.withType(Javadoc).configureEach {
 }
 
 def runRoot = file(providers.gradleProperty('runDirectory').getOrElse('run'))
-ext.furnitureRunDirectory = { String side, boolean includeIaf ->
-    new File(runRoot, "${includeIaf ? 'with-iaf' : 'core'}/${side}")
+ext.furnitureRunDirectory = { String side, boolean includeIaf, boolean scripts ->
+    def root = scripts ? new File(runRoot, 'crafttweaker') : runRoot
+    new File(root, "${includeIaf ? 'with-iaf' : 'core'}/${side}")
 }
 def launchWithIaf = providers.gradleProperty('withIaf').isPresent()
+def launchWithScripts = providers.gradleProperty('withCraftTweaker').isPresent()
 
 minecraft {
     mappings channel: project.mapping_channel, version: project.mapping_version
     runs {
         configureEach {
-            workingDir.convention layout.projectDirectory.dir(furnitureRunDirectory(name, launchWithIaf).absolutePath)
+            workingDir.convention layout.projectDirectory.dir(furnitureRunDirectory(name, launchWithIaf, launchWithScripts).absolutePath)
             systemProperty 'forge.logging.console.level', 'info'
         }
         register('client')
@@ -66,6 +68,10 @@ repositories {
             }
         }
         filter { includeGroup('mezz.jei') }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://cursemaven.com/' } }
+        filter { includeGroup('curse.maven') }
     }
 }
 
@@ -121,7 +127,8 @@ def verifyArtifact = tasks.register('verifyVafArtifact') {
             if (!zip.getEntry('zone/moddev/mc/victorianagefurniture/VictorianAgeFurniture.class') ||
                     !zip.getEntry('pack.mcmeta') || zip.entries().any {
                         it.name ==~ /(?:zone\/moddev\/mc|assets)\/(?:skysfurniturecore|ironagefurniture)\/.*/ ||
-                                it.name.startsWith('mezz/jei/') || it.name.startsWith('assets/jei/')
+                                it.name.startsWith('mezz/jei/') || it.name.startsWith('assets/jei/') ||
+                                it.name.startsWith('minetweaker/') || it.name.startsWith('stanhebben/')
                     }) {
                 throw new GradleException('Check VAF entry point, resources and dependency isolation')
             }
@@ -130,5 +137,6 @@ def verifyArtifact = tasks.register('verifyVafArtifact') {
 }
 tasks.named('check') { dependsOn verifyArtifact }
 
+apply from: 'gradle/crafttweaker.gradle'
 apply from: 'gradle/ide/jei.gradle'
 apply from: 'gradle/ide/eclipse.gradle'
