@@ -4,6 +4,7 @@ import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import zone.moddev.mc.skysfurniturecore.SkysFurnitureCore;
 
@@ -38,5 +39,13 @@ public final class VictorianAgeFurniture {
 	@Mod.EventHandler
 	public void init(FMLInitializationEvent event) {
 		chairs.registerRecipes();
+	}
+
+	/** Register the optional ZenScript helpers before CraftTweaker loads pack scripts.
+	 * @param event Forge's post-initialisation event
+	 */
+	@Mod.EventHandler
+	public void postInit(FMLPostInitializationEvent event) {
+		if (Loader.isModLoaded("MineTweaker3")) SeatingScripts.register();
 	}
 }

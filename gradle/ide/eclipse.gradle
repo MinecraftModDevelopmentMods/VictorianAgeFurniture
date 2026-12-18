@@ -7,12 +7,20 @@ def java8 = 'org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.de
 def iafJar = file(providers.gradleProperty('iafDeobfJar').getOrElse(
         "../../IAF110/IronAgeFurniture/build/libs-dev/iron-age-furniture-${project.iaf_version}-deobf.jar")).canonicalFile
 def withIaf = providers.gradleProperty('withIaf').isPresent()
+def withScripts = providers.gradleProperty('withCraftTweaker').isPresent()
+def profiles = [
+        '':                       [iaf: false, scripts: false],
+        WithIAF:                  [iaf: true,  scripts: false],
+        WithCraftTweaker:         [iaf: false, scripts: true],
+        WithIAFAndCraftTweaker:   [iaf: true,  scripts: true]
+]
 def sides = [runClient: 'client', runServer: 'server']
 def runDir = project.furnitureRunDirectory
 
-def launchLibraries = { String name, FileCollection cp ->
+def launchLibraries = { String name, FileCollection cp, boolean scripts ->
     def libs = cp.minus(sourceSets.main.output)
     if (name == 'runClient') libs = libs.minus(standardForge) + jeiClientFiles
+    if (scripts) libs += craftTweakerDevFiles
     libs
 }
 
@@ -23,12 +31,13 @@ tasks.withType(JavaExec).configureEach { run ->
     if (sides.containsKey(run.name)) {
         dependsOn developmentJar
         if (run.name == 'runClient') dependsOn jeiClientFiles
+        if (withScripts) dependsOn craftTweakerDevFiles
         maxHeapSize = run.name == 'runClient' ? '4G' : '2G'
         if (run.name == 'runServer') standardInput = System.in
         doFirst {
             if (withIaf && !iafJar.isFile()) throw new GradleException("Missing IAF development JAR: ${iafJar}")
-            runDir(sides[run.name], withIaf).mkdirs()
-            classpath = files(developmentJar, launchLibraries(run.name, classpath), withIaf ? [iafJar] : [])
+            runDir(sides[run.name], withIaf, withScripts).mkdirs()
+            classpath = files(developmentJar, launchLibraries(run.name, classpath, withScripts), withIaf ? [iafJar] : [])
         }
     }
 }
@@ -87,27 +96,30 @@ tasks.register('configureEclipseBuildship') {
 }
 
 // Keep ForgeGradle's launcher and environment, but exclude test and compile-only dependencies.
-def archiveList = { String taskName ->
-    launchLibraries(taskName, tasks.named(taskName, JavaExec).get().classpath).files
+def archiveList = { String taskName, Map profile ->
+    def libraries = launchLibraries(taskName, tasks.named(taskName, JavaExec).get().classpath, profile.scripts).files
             .collect { it.canonicalFile }.unique().sort { it.path }
+    if (profile.iaf) libraries.add(iafJar)
+    libraries
 }
 def launchFile = { String taskName ->
     [file("${taskName}.launch"), file(".eclipse/${taskName}.launch")].find { it.isFile() }
 }
-def generateLaunch = { File template, File output, String name, String side, boolean includeIaf ->
+def generateLaunch = { File template, File output, String name, String side, Map profile ->
     Node xml = new XmlParser().parse(template)
     def setValue = { String kind, String attr, String value ->
         String key = "org.eclipse.jdt.launching.${attr}"
         xml[kind].findAll { it.@key == key }.each { xml.remove(it) }
         xml.appendNode(kind, [key: key, value: value])
     }
-    def dir = runDir(side, includeIaf)
+    def dir = runDir(side, profile.iaf, profile.scripts)
     dir.mkdirs()
+    if (profile.scripts) new File(dir, 'scripts').mkdirs()
     setValue('stringAttribute', 'WORKING_DIRECTORY', dir.absolutePath)
     setValue('stringAttribute', 'JRE_CONTAINER', java8)
     setValue('stringAttribute', 'CLASSPATH_PROVIDER', 'org.eclipse.buildship.core.classpathprovider')
     setValue('booleanAttribute', 'ATTR_EXCLUDE_TEST_CODE', 'true')
-    if (includeIaf) xml.appendNode('booleanAttribute', [key: 'vaf.generated.withIaf', value: 'true'])
+    if (profile.iaf) xml.appendNode('booleanAttribute', [key: 'vaf.generated.withIaf', value: 'true'])
     Node vm = xml.stringAttribute.find { it.@key.endsWith('.VM_ARGUMENTS') }
     vm.@value = vm.@value.replaceAll(/\s*-Xmx\S+/, '') + (side == 'client' ? ' -Xmx4G' : ' -Xmx2G')
     Node args = xml.stringAttribute.find { it.@key.endsWith('.PROGRAM_ARGUMENTS') }
@@ -121,9 +133,7 @@ def generateLaunch = { File template, File output, String name, String side, boo
         cp.appendNode('listEntry', [value: XmlUtil.serialize(entry)])
     }
     add(projectName: project.name, type: '1')
-    def archives = archiveList(name)
-    if (includeIaf) archives.add(iafJar)
-    archives.each { archive ->
+    archiveList(name, profile).each { archive ->
         if (!archive.isFile()) throw new GradleException("Missing launch archive: ${archive}")
         add(externalArchive: archive.path, type: '2')
     }
@@ -133,7 +143,7 @@ def generateLaunch = { File template, File output, String name, String side, boo
 
 tasks.register('isolateEclipseProductionRuns') {
     group = 'ide'
-    dependsOn 'genEclipseRuns', 'configureEclipseBuildship', furnitureCoreDevFiles, jeiClientFiles
+    dependsOn 'genEclipseRuns', 'configureEclipseBuildship', furnitureCoreDevFiles, jeiClientFiles, craftTweakerDevFiles
     doLast {
         if (!iafJar.isFile()) {
             if (withIaf || providers.gradleProperty('iafDeobfJar').isPresent()) {
@@ -144,12 +154,13 @@ tasks.register('isolateEclipseProductionRuns') {
         sides.each { name, side ->
             def template = launchFile(name)
             if (!template) throw new GradleException("Missing ForgeGradle launch for ${name}")
-            generateLaunch(template, template, name, side, false)
-            File combined = file("${name}WithIAF.launch")
-            if (iafJar.isFile()) {
-                generateLaunch(template, combined, name, side, true)
-            } else if (combined.isFile() && combined.getText('UTF-8').contains('vaf.generated.withIaf')) {
-                project.delete(combined)
+            profiles.each { suffix, profile ->
+                File output = suffix ? file("${name}${suffix}.launch") : template
+                if (!profile.iaf || iafJar.isFile()) {
+                    generateLaunch(template, output, name, side, profile)
+                } else if (output.isFile() && output.getText('UTF-8').contains('vaf.generated.withIaf')) {
+                    project.delete(output)
+                }
             }
         }
     }
@@ -169,7 +180,7 @@ tasks.matching { it.name.startsWith('genEclipseRun') }.configureEach {
 
 tasks.register('prepareEclipse') {
     group = 'ide'
-    description = 'Generates the Buildship project, syncs bin/main and prepares both furniture profiles when available.'
+    description = 'Generates the Buildship project, syncs bin/main and prepares furniture and scripting profiles.'
     dependsOn 'eclipse', 'isolateEclipseProductionRuns', 'syncEclipseOutput'
 }
 
@@ -178,14 +189,18 @@ tasks.register('verifyEclipseProductionClasspath') {
     dependsOn 'prepareEclipse'
     doLast {
         sides.each { name, side ->
-            (iafJar.isFile() ? [false, true] : [false]).each { includeIaf ->
-                File launch = includeIaf ? file("${name}WithIAF.launch") : launchFile(name)
+            profiles.each { suffix, profile ->
+                if (profile.iaf && !iafJar.isFile()) return
+                File launch = suffix ? file("${name}${suffix}.launch") : launchFile(name)
                 Node xml = new XmlParser().parse(launch)
                 def entries = xml.listAttribute.find { it.@key.endsWith('.CLASSPATH') }.listEntry.collect {
                     new XmlParser().parseText(it.@value)
                 }
                 def libs = entries.findAll { it.@externalArchive }.collect { file(it.@externalArchive) }
-                def expected = archiveList(name) + (includeIaf ? [iafJar] : [])
+                def expected = archiveList(name, profile)
+                if (libs.count { it.name.startsWith('crafttweaker-') } != (profile.scripts ? 1 : 0)) {
+                    throw new GradleException("Unexpected CraftTweaker classpath in ${launch.name}")
+                }
                 if (libs.count { it.name.startsWith('jei_') } != (side == 'client' ? 1 : 0) ||
                         libs.contains(standardForge.singleFile.canonicalFile) != (side == 'server')) {
                     throw new GradleException("JEI and its Forge access rules belong only on the client in ${launch.name}")
@@ -193,7 +208,7 @@ tasks.register('verifyEclipseProductionClasspath') {
                 if (libs != expected || !libs.contains(furnitureCoreDevFiles.singleFile.canonicalFile) ||
                         entries.count { it.@projectName == project.name } != 1 ||
                         entries.count { it.@containerPath == java8 } != 1 ||
-                        !xml.stringAttribute.any { it.@key.endsWith('.WORKING_DIRECTORY') && it.@value == runDir(side, includeIaf).path }) {
+                        !xml.stringAttribute.any { it.@key.endsWith('.WORKING_DIRECTORY') && it.@value == runDir(side, profile.iaf, profile.scripts).path }) {
                     throw new GradleException("Unexpected launch configuration in ${launch.name}")
                 }
                 String main = xml.stringAttribute.find { it.@key.endsWith('.MAIN_TYPE') }.@value

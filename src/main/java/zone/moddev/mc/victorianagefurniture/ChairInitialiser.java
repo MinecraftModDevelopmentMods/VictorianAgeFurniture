@@ -2,6 +2,7 @@ package zone.moddev.mc.victorianagefurniture;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,11 +34,13 @@ final class ChairInitialiser {
 		TALL_STOOL("stool_tall", PaddedStool::tallStool, "PCP", "S S", "S S"),
 		ARMCHAIR("armchair", Armchair::new, "PPP", "PCP", "S S");
 
+		final String id;
 		final String prefix;
 		final Supplier<VictorianSeat> factory;
 		private final String[] pattern;
 
 		Style(String id, Supplier<VictorianSeat> factory, String... pattern) {
+			this.id = id;
 			this.prefix = "chair_wood_victorian_" + id + "_";
 			this.factory = factory;
 			this.pattern = pattern;
@@ -45,12 +48,16 @@ final class ChairInitialiser {
 
 		ShapedOreRecipe recipe(Block seat, ItemStack planks, UpholsteryColour colour) {
 			return new ShapedOreRecipe(UpholsteryColourHelper.createStack(seat, 1, colour),
-				pattern, 'P', planks, 'C', new ItemStack(Blocks.CARPET, 1, colour.getCarpetMetadata()),
-				'S', "stickWood");
+				pattern, 'P', planks, 'C', carpet(colour), 'S', "stickWood");
 		}
 	}
 
+	static ItemStack carpet(UpholsteryColour colour) {
+		return new ItemStack(Blocks.CARPET, 1, colour.getCarpetMetadata());
+	}
+
 	private final Map<WoodVariant, EnumMap<Style, VictorianSeat>> chairs = new LinkedHashMap<>();
+	private final EnumSet<Style> recipeStyles = EnumSet.noneOf(Style.class);
 	private Item oakIcon;
 
 	private final CreativeTabs tab = new CreativeTabs(VictorianAgeFurniture.MODID) {
@@ -66,6 +73,12 @@ final class ChairInitialiser {
 	};
 
 	void registerBlocks(Configuration config) {
+		for (Style style : Style.values()) {
+			if (config.getBoolean(style.id, "recipes", true,
+					"Add the built-in recipes for this design. Disabling them keeps the blocks and items.")) {
+				recipeStyles.add(style);
+			}
+		}
 		List<String> suffixes = new ArrayList<>();
 		for (WoodVariant wood : WoodVariant.catalogue()) {
 			String mod = wood.modId();
@@ -114,7 +127,9 @@ final class ChairInitialiser {
 			for (int meta : wood.metadata) {
 				ItemStack plank = new ItemStack(planks, 1, meta);
 				for (UpholsteryColour colour : UpholsteryColour.values()) {
-					seats.forEach((style, chair) -> GameRegistry.addRecipe(style.recipe(chair, plank, colour)));
+					for (Style style : recipeStyles) {
+						GameRegistry.addRecipe(style.recipe(seats.get(style), plank, colour));
+					}
 				}
 			}
 		});

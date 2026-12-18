@@ -1,0 +1,34 @@
+import java.security.MessageDigest
+
+// CraftTweaker 3.0.26 is optional at runtime. Only the scripting profiles load it.
+def coordinate = "curse.maven:crafttweaker-${crafttweaker_project_id}:${crafttweaker_file_id}"
+def dependency = configurations.detachedConfiguration(dependencies.create(coordinate))
+dependency.transitive = false
+def override = providers.gradleProperty('craftTweakerJar')
+def archive = providers.provider { override.isPresent() ? file(override.get()) : dependency.singleFile }
+def verify = tasks.register('verifyCraftTweaker') {
+    group = 'verification'
+    inputs.file archive
+    inputs.property 'sha256', project.crafttweaker_sha256
+    doLast {
+        def digest = MessageDigest.getInstance('SHA-256').digest(archive.get().bytes).encodeHex().toString()
+        if (digest != project.crafttweaker_sha256) throw new GradleException("Checksum mismatch for ${coordinate}")
+    }
+}
+
+def mapped = renamer.classes('mapCraftTweaker') {
+    dependsOn verify
+    input.set(layout.file(archive))
+    map.from minecraft.dependency.toSrgFile
+    libraries.setFrom(configurations.runtimeClasspath)
+    reverse = true
+    legacyAccessTransformers = true
+    output.set(layout.buildDirectory.file('crafttweaker/crafttweaker-3.0.26-deobf.jar'))
+}
+ext.craftTweakerDevFiles = files(mapped)
+
+dependencies {
+    def api = files(archive).builtBy(verify)
+    compileOnly api
+    testImplementation api
+}
