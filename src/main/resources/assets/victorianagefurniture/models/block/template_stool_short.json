@@ -1,0 +1,855 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "velvet": "victorianagefurniture:blocks/claret_velvet",
+    "tuft": "victorianagefurniture:blocks/claret_tufts",
+    "brass": "victorianagefurniture:blocks/antique_brass"
+  },
+  "display": {
+    "gui": {
+      "rotation": [29, 140, 0],
+      "translation": [0, 3.35, 0],
+      "scale": [0.87, 0.87, 0.87]
+    },
+    "ground": {
+      "translation": [0, 2.4, 0],
+      "scale": [0.38, 0.38, 0.38]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 3.35, 0],
+      "scale": [0.87, 0.87, 0.87]
+    },
+    "thirdperson_righthand": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 2.1, 1.5],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 180, 0],
+      "translation": [0, 2.1, 1.5],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 128, 0],
+      "translation": [1.5, 2.1, 1.75],
+      "scale": [0.42, 0.42, 0.42]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 128, 0],
+      "translation": [1.5, 2.1, 1.75],
+      "scale": [0.42, 0.42, 0.42]
+    }
+  },
+  "elements": [
+    {
+      "name": "Front turned foot L",
+      "from": [3, 0, 3.47],
+      "to": [5.04, 0.61, 5.37],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [3, 15.39, 5.04, 16] },
+        "east": { "texture": "#trim", "uv": [3.47, 15.39, 5.37, 16] },
+        "south": { "texture": "#trim", "uv": [3, 15.39, 5.04, 16] },
+        "west": { "texture": "#trim", "uv": [3.47, 15.39, 5.37, 16] },
+        "up": { "texture": "#trim", "uv": [3, 3.47, 5.04, 5.37] },
+        "down": { "texture": "#trim", "uv": [3, 3.47, 5.04, 5.37] }
+      }
+    },
+    {
+      "name": "Front turned foot R",
+      "from": [10.96, 0, 3.47],
+      "to": [13, 0.61, 5.37],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [10.96, 15.39, 13, 16] },
+        "east": { "texture": "#trim", "uv": [3.47, 15.39, 5.37, 16] },
+        "south": { "texture": "#trim", "uv": [10.96, 15.39, 13, 16] },
+        "west": { "texture": "#trim", "uv": [3.47, 15.39, 5.37, 16] },
+        "up": { "texture": "#trim", "uv": [10.96, 3.47, 13, 5.37] },
+        "down": { "texture": "#trim", "uv": [10.96, 3.47, 13, 5.37] }
+      }
+    },
+    {
+      "name": "Front slipper band L",
+      "from": [3.13, 0.61, 3.59],
+      "to": [4.91, 0.94, 5.25],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "east": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "south": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "west": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "up": { "texture": "#brass", "uv": [1, 2, 2.78, 3.66] }
+      }
+    },
+    {
+      "name": "Front slipper band R",
+      "from": [11.09, 0.61, 3.59],
+      "to": [12.87, 0.94, 5.25],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "east": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "south": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "west": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "up": { "texture": "#brass", "uv": [1, 2, 2.78, 3.66] }
+      }
+    },
+    {
+      "name": "Front ankle L",
+      "from": [3.74, 0.79, 3.86],
+      "to": [4.88, 2.53, 4.98],
+      "rotation": {
+        "origin": [4.31, 1.66, 4.42],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [3.74, 13.47, 4.88, 15.21] },
+        "east": { "texture": "#planks", "uv": [3.86, 13.47, 4.98, 15.21] },
+        "south": { "texture": "#planks", "uv": [3.74, 13.47, 4.88, 15.21] },
+        "west": { "texture": "#planks", "uv": [3.86, 13.47, 4.98, 15.21] },
+        "up": { "texture": "#planks", "uv": [3.74, 3.86, 4.88, 4.98] },
+        "down": { "texture": "#planks", "uv": [3.74, 3.86, 4.88, 4.98] }
+      }
+    },
+    {
+      "name": "Front ankle R",
+      "from": [11.12, 0.79, 3.86],
+      "to": [12.26, 2.53, 4.98],
+      "rotation": {
+        "origin": [11.69, 1.66, 4.42],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [11.12, 13.47, 12.26, 15.21] },
+        "east": { "texture": "#planks", "uv": [3.86, 13.47, 4.98, 15.21] },
+        "south": { "texture": "#planks", "uv": [11.12, 13.47, 12.26, 15.21] },
+        "west": { "texture": "#planks", "uv": [3.86, 13.47, 4.98, 15.21] },
+        "up": { "texture": "#planks", "uv": [11.12, 3.86, 12.26, 4.98] },
+        "down": { "texture": "#planks", "uv": [11.12, 3.86, 12.26, 4.98] }
+      }
+    },
+    {
+      "name": "Front knee L",
+      "from": [3.51, 2.08, 3.72],
+      "to": [4.95, 3.99, 5.12],
+      "rotation": {
+        "origin": [4.23, 3.035, 4.42],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [3.51, 12.01, 4.95, 13.92] },
+        "east": { "texture": "#planks", "uv": [3.72, 12.01, 5.12, 13.92] },
+        "south": { "texture": "#planks", "uv": [3.51, 12.01, 4.95, 13.92] },
+        "west": { "texture": "#planks", "uv": [3.72, 12.01, 5.12, 13.92] },
+        "up": { "texture": "#planks", "uv": [3.51, 3.72, 4.95, 5.12] },
+        "down": { "texture": "#planks", "uv": [3.51, 3.72, 4.95, 5.12] }
+      }
+    },
+    {
+      "name": "Front knee R",
+      "from": [11.05, 2.08, 3.72],
+      "to": [12.49, 3.99, 5.12],
+      "rotation": {
+        "origin": [11.77, 3.035, 4.42],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [11.05, 12.01, 12.49, 13.92] },
+        "east": { "texture": "#planks", "uv": [3.72, 12.01, 5.12, 13.92] },
+        "south": { "texture": "#planks", "uv": [11.05, 12.01, 12.49, 13.92] },
+        "west": { "texture": "#planks", "uv": [3.72, 12.01, 5.12, 13.92] },
+        "up": { "texture": "#planks", "uv": [11.05, 3.72, 12.49, 5.12] },
+        "down": { "texture": "#planks", "uv": [11.05, 3.72, 12.49, 5.12] }
+      }
+    },
+    {
+      "name": "Front capital L",
+      "from": [2.92, 3.49, 3.51],
+      "to": [4.97, 4.4, 5.33],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [2.92, 11.6, 4.97, 12.51] },
+        "east": { "texture": "#planks", "uv": [3.51, 11.6, 5.33, 12.51] },
+        "south": { "texture": "#planks", "uv": [2.92, 11.6, 4.97, 12.51] },
+        "west": { "texture": "#planks", "uv": [3.51, 11.6, 5.33, 12.51] },
+        "up": { "texture": "#planks", "uv": [2.92, 3.51, 4.97, 5.33] },
+        "down": { "texture": "#planks", "uv": [2.92, 3.51, 4.97, 5.33] }
+      }
+    },
+    {
+      "name": "Front capital R",
+      "from": [11.03, 3.49, 3.51],
+      "to": [13.08, 4.4, 5.33],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [11.03, 11.6, 13.08, 12.51] },
+        "east": { "texture": "#planks", "uv": [3.51, 11.6, 5.33, 12.51] },
+        "south": { "texture": "#planks", "uv": [11.03, 11.6, 13.08, 12.51] },
+        "west": { "texture": "#planks", "uv": [3.51, 11.6, 5.33, 12.51] },
+        "up": { "texture": "#planks", "uv": [11.03, 3.51, 13.08, 5.33] },
+        "down": { "texture": "#planks", "uv": [11.03, 3.51, 13.08, 5.33] }
+      }
+    },
+    {
+      "name": "Front collar L",
+      "from": [3.01, 3.21, 3.61],
+      "to": [4.85, 3.54, 5.23],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [3.01, 12.46, 4.85, 12.79] },
+        "east": { "texture": "#trim", "uv": [3.61, 12.46, 5.23, 12.79] },
+        "south": { "texture": "#trim", "uv": [3.01, 12.46, 4.85, 12.79] },
+        "west": { "texture": "#trim", "uv": [3.61, 12.46, 5.23, 12.79] },
+        "up": { "texture": "#trim", "uv": [3.01, 3.61, 4.85, 5.23] },
+        "down": { "texture": "#trim", "uv": [3.01, 3.61, 4.85, 5.23] }
+      }
+    },
+    {
+      "name": "Front collar R",
+      "from": [11.15, 3.21, 3.61],
+      "to": [12.99, 3.54, 5.23],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [11.15, 12.46, 12.99, 12.79] },
+        "east": { "texture": "#trim", "uv": [3.61, 12.46, 5.23, 12.79] },
+        "south": { "texture": "#trim", "uv": [11.15, 12.46, 12.99, 12.79] },
+        "west": { "texture": "#trim", "uv": [3.61, 12.46, 5.23, 12.79] },
+        "up": { "texture": "#trim", "uv": [11.15, 3.61, 12.99, 5.23] },
+        "down": { "texture": "#trim", "uv": [11.15, 3.61, 12.99, 5.23] }
+      }
+    },
+    {
+      "name": "Rear turned foot L",
+      "from": [3, 0, 10.63],
+      "to": [5.04, 0.61, 12.53],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [3, 15.39, 5.04, 16] },
+        "east": { "texture": "#trim", "uv": [10.63, 15.39, 12.53, 16] },
+        "south": { "texture": "#trim", "uv": [3, 15.39, 5.04, 16] },
+        "west": { "texture": "#trim", "uv": [10.63, 15.39, 12.53, 16] },
+        "up": { "texture": "#trim", "uv": [3, 10.63, 5.04, 12.53] },
+        "down": { "texture": "#trim", "uv": [3, 10.63, 5.04, 12.53] }
+      }
+    },
+    {
+      "name": "Rear turned foot R",
+      "from": [10.96, 0, 10.63],
+      "to": [13, 0.61, 12.53],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [10.96, 15.39, 13, 16] },
+        "east": { "texture": "#trim", "uv": [10.63, 15.39, 12.53, 16] },
+        "south": { "texture": "#trim", "uv": [10.96, 15.39, 13, 16] },
+        "west": { "texture": "#trim", "uv": [10.63, 15.39, 12.53, 16] },
+        "up": { "texture": "#trim", "uv": [10.96, 10.63, 13, 12.53] },
+        "down": { "texture": "#trim", "uv": [10.96, 10.63, 13, 12.53] }
+      }
+    },
+    {
+      "name": "Rear slipper band L",
+      "from": [3.13, 0.61, 10.75],
+      "to": [4.91, 0.94, 12.41],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "east": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "south": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "west": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "up": { "texture": "#brass", "uv": [1, 2, 2.78, 3.66] }
+      }
+    },
+    {
+      "name": "Rear slipper band R",
+      "from": [11.09, 0.61, 10.75],
+      "to": [12.87, 0.94, 12.41],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "east": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "south": { "texture": "#brass", "uv": [1, 2, 2.78, 2.33] },
+        "west": { "texture": "#brass", "uv": [1, 2, 2.66, 2.33] },
+        "up": { "texture": "#brass", "uv": [1, 2, 2.78, 3.66] }
+      }
+    },
+    {
+      "name": "Rear ankle L",
+      "from": [3.74, 0.79, 11.02],
+      "to": [4.88, 2.53, 12.14],
+      "rotation": {
+        "origin": [4.31, 1.66, 11.58],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [3.74, 13.47, 4.88, 15.21] },
+        "east": { "texture": "#planks", "uv": [11.02, 13.47, 12.14, 15.21] },
+        "south": { "texture": "#planks", "uv": [3.74, 13.47, 4.88, 15.21] },
+        "west": { "texture": "#planks", "uv": [11.02, 13.47, 12.14, 15.21] },
+        "up": { "texture": "#planks", "uv": [3.74, 11.02, 4.88, 12.14] },
+        "down": { "texture": "#planks", "uv": [3.74, 11.02, 4.88, 12.14] }
+      }
+    },
+    {
+      "name": "Rear ankle R",
+      "from": [11.12, 0.79, 11.02],
+      "to": [12.26, 2.53, 12.14],
+      "rotation": {
+        "origin": [11.69, 1.66, 11.58],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [11.12, 13.47, 12.26, 15.21] },
+        "east": { "texture": "#planks", "uv": [11.02, 13.47, 12.14, 15.21] },
+        "south": { "texture": "#planks", "uv": [11.12, 13.47, 12.26, 15.21] },
+        "west": { "texture": "#planks", "uv": [11.02, 13.47, 12.14, 15.21] },
+        "up": { "texture": "#planks", "uv": [11.12, 11.02, 12.26, 12.14] },
+        "down": { "texture": "#planks", "uv": [11.12, 11.02, 12.26, 12.14] }
+      }
+    },
+    {
+      "name": "Rear knee L",
+      "from": [3.51, 2.08, 10.88],
+      "to": [4.95, 3.99, 12.28],
+      "rotation": {
+        "origin": [4.23, 3.035, 11.58],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [3.51, 12.01, 4.95, 13.92] },
+        "east": { "texture": "#planks", "uv": [10.88, 12.01, 12.28, 13.92] },
+        "south": { "texture": "#planks", "uv": [3.51, 12.01, 4.95, 13.92] },
+        "west": { "texture": "#planks", "uv": [10.88, 12.01, 12.28, 13.92] },
+        "up": { "texture": "#planks", "uv": [3.51, 10.88, 4.95, 12.28] },
+        "down": { "texture": "#planks", "uv": [3.51, 10.88, 4.95, 12.28] }
+      }
+    },
+    {
+      "name": "Rear knee R",
+      "from": [11.05, 2.08, 10.88],
+      "to": [12.49, 3.99, 12.28],
+      "rotation": {
+        "origin": [11.77, 3.035, 11.58],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": { "texture": "#planks", "uv": [11.05, 12.01, 12.49, 13.92] },
+        "east": { "texture": "#planks", "uv": [10.88, 12.01, 12.28, 13.92] },
+        "south": { "texture": "#planks", "uv": [11.05, 12.01, 12.49, 13.92] },
+        "west": { "texture": "#planks", "uv": [10.88, 12.01, 12.28, 13.92] },
+        "up": { "texture": "#planks", "uv": [11.05, 10.88, 12.49, 12.28] },
+        "down": { "texture": "#planks", "uv": [11.05, 10.88, 12.49, 12.28] }
+      }
+    },
+    {
+      "name": "Rear capital L",
+      "from": [2.92, 3.49, 10.67],
+      "to": [4.97, 4.4, 12.49],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [2.92, 11.6, 4.97, 12.51] },
+        "east": { "texture": "#planks", "uv": [10.67, 11.6, 12.49, 12.51] },
+        "south": { "texture": "#planks", "uv": [2.92, 11.6, 4.97, 12.51] },
+        "west": { "texture": "#planks", "uv": [10.67, 11.6, 12.49, 12.51] },
+        "up": { "texture": "#planks", "uv": [2.92, 10.67, 4.97, 12.49] },
+        "down": { "texture": "#planks", "uv": [2.92, 10.67, 4.97, 12.49] }
+      }
+    },
+    {
+      "name": "Rear capital R",
+      "from": [11.03, 3.49, 10.67],
+      "to": [13.08, 4.4, 12.49],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [11.03, 11.6, 13.08, 12.51] },
+        "east": { "texture": "#planks", "uv": [10.67, 11.6, 12.49, 12.51] },
+        "south": { "texture": "#planks", "uv": [11.03, 11.6, 13.08, 12.51] },
+        "west": { "texture": "#planks", "uv": [10.67, 11.6, 12.49, 12.51] },
+        "up": { "texture": "#planks", "uv": [11.03, 10.67, 13.08, 12.49] },
+        "down": { "texture": "#planks", "uv": [11.03, 10.67, 13.08, 12.49] }
+      }
+    },
+    {
+      "name": "Rear collar L",
+      "from": [3.01, 3.21, 10.77],
+      "to": [4.85, 3.54, 12.39],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [3.01, 12.46, 4.85, 12.79] },
+        "east": { "texture": "#trim", "uv": [10.77, 12.46, 12.39, 12.79] },
+        "south": { "texture": "#trim", "uv": [3.01, 12.46, 4.85, 12.79] },
+        "west": { "texture": "#trim", "uv": [10.77, 12.46, 12.39, 12.79] },
+        "up": { "texture": "#trim", "uv": [3.01, 10.77, 4.85, 12.39] },
+        "down": { "texture": "#trim", "uv": [3.01, 10.77, 4.85, 12.39] }
+      }
+    },
+    {
+      "name": "Rear collar R",
+      "from": [11.15, 3.21, 10.77],
+      "to": [12.99, 3.54, 12.39],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [11.15, 12.46, 12.99, 12.79] },
+        "east": { "texture": "#trim", "uv": [10.77, 12.46, 12.39, 12.79] },
+        "south": { "texture": "#trim", "uv": [11.15, 12.46, 12.99, 12.79] },
+        "west": { "texture": "#trim", "uv": [10.77, 12.46, 12.39, 12.79] },
+        "up": { "texture": "#trim", "uv": [11.15, 10.77, 12.99, 12.39] },
+        "down": { "texture": "#trim", "uv": [11.15, 10.77, 12.99, 12.39] }
+      }
+    },
+    {
+      "name": "Scalloped apron",
+      "from": [4.5, 3.62, 2.93],
+      "to": [11.5, 4.4, 3.85],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [4.5, 11.6, 11.5, 12.38] },
+        "east": { "texture": "#planks", "uv": [2.93, 11.6, 3.85, 12.38] },
+        "south": { "texture": "#planks", "uv": [4.5, 11.6, 11.5, 12.38] },
+        "west": { "texture": "#planks", "uv": [2.93, 11.6, 3.85, 12.38] },
+        "down": { "texture": "#planks", "uv": [4.5, 2.93, 11.5, 3.85] }
+      }
+    },
+    {
+      "name": "Apron carving",
+      "from": [6.4, 3.25, 2.98],
+      "to": [9.6, 3.64, 3.8],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [6.4, 12.36, 9.6, 12.75] },
+        "east": { "texture": "#trim", "uv": [2.98, 12.36, 3.8, 12.75] },
+        "south": { "texture": "#trim", "uv": [6.4, 12.36, 9.6, 12.75] },
+        "west": { "texture": "#trim", "uv": [2.98, 12.36, 3.8, 12.75] },
+        "down": { "texture": "#trim", "uv": [6.4, 2.98, 9.6, 3.8] }
+      }
+    },
+    {
+      "name": "Scalloped apron",
+      "from": [4.5, 3.62, 12.15],
+      "to": [11.5, 4.4, 13.07],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [4.5, 11.6, 11.5, 12.38] },
+        "east": { "texture": "#planks", "uv": [12.15, 11.6, 13.07, 12.38] },
+        "south": { "texture": "#planks", "uv": [4.5, 11.6, 11.5, 12.38] },
+        "west": { "texture": "#planks", "uv": [12.15, 11.6, 13.07, 12.38] },
+        "down": { "texture": "#planks", "uv": [4.5, 12.15, 11.5, 13.07] }
+      }
+    },
+    {
+      "name": "Apron carving",
+      "from": [6.4, 3.25, 12.2],
+      "to": [9.6, 3.64, 13.02],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [6.4, 12.36, 9.6, 12.75] },
+        "east": { "texture": "#trim", "uv": [12.2, 12.36, 13.02, 12.75] },
+        "south": { "texture": "#trim", "uv": [6.4, 12.36, 9.6, 12.75] },
+        "west": { "texture": "#trim", "uv": [12.2, 12.36, 13.02, 12.75] },
+        "down": { "texture": "#trim", "uv": [6.4, 12.2, 9.6, 13.02] }
+      }
+    },
+    {
+      "name": "Side apron L",
+      "from": [3.08, 3.75, 4.78],
+      "to": [4, 4.38, 11.22],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [3.08, 11.62, 4, 12.25] },
+        "east": { "texture": "#planks", "uv": [4.78, 11.62, 11.22, 12.25] },
+        "south": { "texture": "#planks", "uv": [3.08, 11.62, 4, 12.25] },
+        "west": { "texture": "#planks", "uv": [4.78, 11.62, 11.22, 12.25] },
+        "down": { "texture": "#planks", "uv": [3.08, 4.78, 4, 11.22] }
+      }
+    },
+    {
+      "name": "Side apron R",
+      "from": [12, 3.75, 4.78],
+      "to": [12.92, 4.38, 11.22],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [12, 11.62, 12.92, 12.25] },
+        "east": { "texture": "#planks", "uv": [4.78, 11.62, 11.22, 12.25] },
+        "south": { "texture": "#planks", "uv": [12, 11.62, 12.92, 12.25] },
+        "west": { "texture": "#planks", "uv": [4.78, 11.62, 11.22, 12.25] },
+        "down": { "texture": "#planks", "uv": [12, 4.78, 12.92, 11.22] }
+      }
+    },
+    {
+      "name": "Dark beading 0",
+      "from": [4.18, 4.08, 2.26],
+      "to": [11.82, 4.34, 3.08],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [4.18, 11.66, 11.82, 11.92] },
+        "east": { "texture": "#trim", "uv": [2.26, 11.66, 3.08, 11.92] },
+        "west": { "texture": "#trim", "uv": [2.26, 11.66, 3.08, 11.92] },
+        "up": { "texture": "#trim", "uv": [4.18, 2.26, 11.82, 3.08] },
+        "down": { "texture": "#trim", "uv": [4.18, 2.26, 11.82, 3.08] }
+      }
+    },
+    {
+      "name": "Dark beading 1",
+      "from": [3.08, 4.08, 3.08],
+      "to": [12.92, 4.34, 4.18],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [3.08, 11.66, 12.92, 11.92] },
+        "east": { "texture": "#trim", "uv": [3.08, 11.66, 4.18, 11.92] },
+        "west": { "texture": "#trim", "uv": [3.08, 11.66, 4.18, 11.92] },
+        "up": { "texture": "#trim", "uv": [3.08, 3.08, 12.92, 4.18] },
+        "down": { "texture": "#trim", "uv": [3.08, 3.08, 12.92, 4.18] }
+      }
+    },
+    {
+      "name": "Dark beading 2",
+      "from": [2.26, 4.08, 4.18],
+      "to": [13.74, 4.34, 11.82],
+      "faces": {
+        "north": { "texture": "#trim", "uv": [2.26, 11.66, 13.74, 11.92] },
+        "east": { "texture": "#trim", "uv": [4.18, 11.66, 11.82, 11.92] },
+        "south": { "texture": "#trim", "uv": [2.26, 11.66, 13.74, 11.92] },
+        "west": { "texture": "#trim", "uv": [4.18, 11.66, 11.82, 11.92] },
+        "up": { "texture": "#trim", "uv": [2.26, 4.18, 13.74, 11.82] },
+        "down": { "texture": "#trim", "uv": [2.26, 4.18, 13.74, 11.82] }
+      }
+    },
+    {
+      "name": "Dark beading 3",
+      "from": [3.08, 4.08, 11.82],
+      "to": [12.92, 4.34, 12.92],
+      "faces": {
+        "east": { "texture": "#trim", "uv": [11.82, 11.66, 12.92, 11.92] },
+        "south": { "texture": "#trim", "uv": [3.08, 11.66, 12.92, 11.92] },
+        "west": { "texture": "#trim", "uv": [11.82, 11.66, 12.92, 11.92] },
+        "up": { "texture": "#trim", "uv": [3.08, 11.82, 12.92, 12.92] },
+        "down": { "texture": "#trim", "uv": [3.08, 11.82, 12.92, 12.92] }
+      }
+    },
+    {
+      "name": "Dark beading 4",
+      "from": [4.18, 4.08, 12.92],
+      "to": [11.82, 4.34, 13.74],
+      "faces": {
+        "east": { "texture": "#trim", "uv": [12.92, 11.66, 13.74, 11.92] },
+        "south": { "texture": "#trim", "uv": [4.18, 11.66, 11.82, 11.92] },
+        "west": { "texture": "#trim", "uv": [12.92, 11.66, 13.74, 11.92] },
+        "up": { "texture": "#trim", "uv": [4.18, 12.92, 11.82, 13.74] },
+        "down": { "texture": "#trim", "uv": [4.18, 12.92, 11.82, 13.74] }
+      }
+    },
+    {
+      "name": "Seat rim 0",
+      "from": [4.04, 4.34, 2.12],
+      "to": [11.96, 5.5, 2.94],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [4.04, 10.5, 11.96, 11.66] },
+        "east": { "texture": "#planks", "uv": [2.12, 10.5, 2.94, 11.66] },
+        "west": { "texture": "#planks", "uv": [2.12, 10.5, 2.94, 11.66] },
+        "up": { "texture": "#planks", "uv": [4.04, 2.12, 11.96, 2.94] },
+        "down": { "texture": "#planks", "uv": [4.04, 2.12, 11.96, 2.94] }
+      }
+    },
+    {
+      "name": "Seat rim 1",
+      "from": [2.94, 4.34, 2.94],
+      "to": [13.06, 5.5, 4.04],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [2.94, 10.5, 13.06, 11.66] },
+        "east": { "texture": "#planks", "uv": [2.94, 10.5, 4.04, 11.66] },
+        "west": { "texture": "#planks", "uv": [2.94, 10.5, 4.04, 11.66] },
+        "up": { "texture": "#planks", "uv": [2.94, 2.94, 13.06, 4.04] },
+        "down": { "texture": "#planks", "uv": [2.94, 2.94, 13.06, 4.04] }
+      }
+    },
+    {
+      "name": "Seat rim 2",
+      "from": [2.12, 4.34, 4.04],
+      "to": [13.88, 5.5, 11.96],
+      "faces": {
+        "north": { "texture": "#planks", "uv": [2.12, 10.5, 13.88, 11.66] },
+        "east": { "texture": "#planks", "uv": [4.04, 10.5, 11.96, 11.66] },
+        "south": { "texture": "#planks", "uv": [2.12, 10.5, 13.88, 11.66] },
+        "west": { "texture": "#planks", "uv": [4.04, 10.5, 11.96, 11.66] },
+        "up": { "texture": "#planks", "uv": [2.12, 4.04, 13.88, 11.96] },
+        "down": { "texture": "#planks", "uv": [2.12, 4.04, 13.88, 11.96] }
+      }
+    },
+    {
+      "name": "Seat rim 3",
+      "from": [2.94, 4.34, 11.96],
+      "to": [13.06, 5.5, 13.06],
+      "faces": {
+        "east": { "texture": "#planks", "uv": [11.96, 10.5, 13.06, 11.66] },
+        "south": { "texture": "#planks", "uv": [2.94, 10.5, 13.06, 11.66] },
+        "west": { "texture": "#planks", "uv": [11.96, 10.5, 13.06, 11.66] },
+        "up": { "texture": "#planks", "uv": [2.94, 11.96, 13.06, 13.06] },
+        "down": { "texture": "#planks", "uv": [2.94, 11.96, 13.06, 13.06] }
+      }
+    },
+    {
+      "name": "Seat rim 4",
+      "from": [4.04, 4.34, 13.06],
+      "to": [11.96, 5.5, 13.88],
+      "faces": {
+        "east": { "texture": "#planks", "uv": [13.06, 10.5, 13.88, 11.66] },
+        "south": { "texture": "#planks", "uv": [4.04, 10.5, 11.96, 11.66] },
+        "west": { "texture": "#planks", "uv": [13.06, 10.5, 13.88, 11.66] },
+        "up": { "texture": "#planks", "uv": [4.04, 13.06, 11.96, 13.88] },
+        "down": { "texture": "#planks", "uv": [4.04, 13.06, 11.96, 13.88] }
+      }
+    },
+    {
+      "name": "Front gilt stud",
+      "from": [7.63, 4.54, 2],
+      "to": [8.37, 5.28, 2.29],
+      "rotation": {
+        "origin": [8, 4.91, 2],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 1.74, 2.74] },
+        "east": { "texture": "#brass", "uv": [1, 2, 1.29, 2.74] },
+        "south": { "texture": "#brass", "uv": [1, 2, 1.74, 2.74] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.29, 2.74] },
+        "up": { "texture": "#brass", "uv": [1, 2, 1.74, 2.29] },
+        "down": { "texture": "#brass", "uv": [1, 2, 1.74, 2.29] }
+      }
+    },
+    {
+      "name": "Rear gilt stud",
+      "from": [7.63, 4.54, 13.71],
+      "to": [8.37, 5.28, 14],
+      "rotation": {
+        "origin": [8, 4.91, 13.71],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 1.74, 2.74] },
+        "east": { "texture": "#brass", "uv": [1, 2, 1.29, 2.74] },
+        "south": { "texture": "#brass", "uv": [1, 2, 1.74, 2.74] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.29, 2.74] },
+        "up": { "texture": "#brass", "uv": [1, 2, 1.74, 2.29] },
+        "down": { "texture": "#brass", "uv": [1, 2, 1.74, 2.29] }
+      }
+    },
+    {
+      "name": "Apron gilt L",
+      "from": [5.31, 4.82, 2.04],
+      "to": [7.66, 5.01, 2.21],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "east": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "south": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "up": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] },
+        "down": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] }
+      }
+    },
+    {
+      "name": "Apron gilt R",
+      "from": [8.34, 4.82, 2.04],
+      "to": [10.69, 5.01, 2.21],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "east": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "south": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "up": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] },
+        "down": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] }
+      }
+    },
+    {
+      "name": "Rear gilt L",
+      "from": [5.31, 4.82, 13.79],
+      "to": [7.66, 5.01, 13.96],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "east": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "south": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "up": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] },
+        "down": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] }
+      }
+    },
+    {
+      "name": "Rear gilt R",
+      "from": [8.34, 4.82, 13.79],
+      "to": [10.69, 5.01, 13.96],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "east": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "south": { "texture": "#brass", "uv": [1, 2, 3.35, 2.19] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.17, 2.19] },
+        "up": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] },
+        "down": { "texture": "#brass", "uv": [1, 2, 3.35, 2.17] }
+      }
+    },
+    {
+      "name": "Brass welt 0",
+      "from": [4.105, 5.5, 2.185],
+      "to": [11.895, 5.77, 3.005],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 8.79, 2.27] },
+        "east": { "texture": "#brass", "uv": [1, 2, 1.82, 2.27] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.82, 2.27] },
+        "up": { "texture": "#brass", "uv": [1, 2, 8.79, 2.82] },
+        "down": { "texture": "#brass", "uv": [1, 2, 8.79, 2.82] }
+      }
+    },
+    {
+      "name": "Brass welt 1",
+      "from": [3.005, 5.5, 3.005],
+      "to": [12.995, 5.77, 4.105],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 10.99, 2.27] },
+        "east": { "texture": "#brass", "uv": [1, 2, 2.1, 2.27] },
+        "west": { "texture": "#brass", "uv": [1, 2, 2.1, 2.27] },
+        "up": { "texture": "#brass", "uv": [1, 2, 10.99, 3.1] },
+        "down": { "texture": "#brass", "uv": [1, 2, 10.99, 3.1] }
+      }
+    },
+    {
+      "name": "Brass welt 2",
+      "from": [2.185, 5.5, 4.105],
+      "to": [13.815, 5.77, 11.895],
+      "faces": {
+        "north": { "texture": "#brass", "uv": [1, 2, 12.63, 2.27] },
+        "east": { "texture": "#brass", "uv": [1, 2, 8.79, 2.27] },
+        "south": { "texture": "#brass", "uv": [1, 2, 12.63, 2.27] },
+        "west": { "texture": "#brass", "uv": [1, 2, 8.79, 2.27] },
+        "up": { "texture": "#brass", "uv": [1, 2, 12.63, 9.79] },
+        "down": { "texture": "#brass", "uv": [1, 2, 12.63, 9.79] }
+      }
+    },
+    {
+      "name": "Brass welt 3",
+      "from": [3.005, 5.5, 11.895],
+      "to": [12.995, 5.77, 12.995],
+      "faces": {
+        "east": { "texture": "#brass", "uv": [1, 2, 2.1, 2.27] },
+        "south": { "texture": "#brass", "uv": [1, 2, 10.99, 2.27] },
+        "west": { "texture": "#brass", "uv": [1, 2, 2.1, 2.27] },
+        "up": { "texture": "#brass", "uv": [1, 2, 10.99, 3.1] },
+        "down": { "texture": "#brass", "uv": [1, 2, 10.99, 3.1] }
+      }
+    },
+    {
+      "name": "Brass welt 4",
+      "from": [4.105, 5.5, 12.995],
+      "to": [11.895, 5.77, 13.815],
+      "faces": {
+        "east": { "texture": "#brass", "uv": [1, 2, 1.82, 2.27] },
+        "south": { "texture": "#brass", "uv": [1, 2, 8.79, 2.27] },
+        "west": { "texture": "#brass", "uv": [1, 2, 1.82, 2.27] },
+        "up": { "texture": "#brass", "uv": [1, 2, 8.79, 2.82] },
+        "down": { "texture": "#brass", "uv": [1, 2, 8.79, 2.82] }
+      }
+    },
+    {
+      "name": "Bolster 0",
+      "from": [4.145, 5.77, 2.225],
+      "to": [11.855, 6.6, 3.045],
+      "faces": {
+        "north": { "texture": "#velvet", "uv": [4.145, 9.4, 11.855, 10.23] },
+        "east": { "texture": "#velvet", "uv": [2.225, 9.4, 3.045, 10.23] },
+        "west": { "texture": "#velvet", "uv": [2.225, 9.4, 3.045, 10.23] },
+        "up": { "texture": "#velvet", "uv": [4.145, 2.225, 11.855, 3.045] },
+        "down": { "texture": "#velvet", "uv": [4.145, 2.225, 11.855, 3.045] }
+      }
+    },
+    {
+      "name": "Bolster 1",
+      "from": [3.045, 5.77, 3.045],
+      "to": [12.955, 6.6, 4.145],
+      "faces": {
+        "north": { "texture": "#velvet", "uv": [3.045, 9.4, 12.955, 10.23] },
+        "east": { "texture": "#velvet", "uv": [3.045, 9.4, 4.145, 10.23] },
+        "west": { "texture": "#velvet", "uv": [3.045, 9.4, 4.145, 10.23] },
+        "up": { "texture": "#velvet", "uv": [3.045, 3.045, 12.955, 4.145] },
+        "down": { "texture": "#velvet", "uv": [3.045, 3.045, 12.955, 4.145] }
+      }
+    },
+    {
+      "name": "Bolster 2",
+      "from": [2.225, 5.77, 4.145],
+      "to": [13.775, 6.6, 11.855],
+      "faces": {
+        "north": { "texture": "#velvet", "uv": [2.225, 9.4, 13.775, 10.23] },
+        "east": { "texture": "#velvet", "uv": [4.145, 9.4, 11.855, 10.23] },
+        "south": { "texture": "#velvet", "uv": [2.225, 9.4, 13.775, 10.23] },
+        "west": { "texture": "#velvet", "uv": [4.145, 9.4, 11.855, 10.23] },
+        "up": { "texture": "#velvet", "uv": [2.225, 4.145, 13.775, 11.855] },
+        "down": { "texture": "#velvet", "uv": [2.225, 4.145, 13.775, 11.855] }
+      }
+    },
+    {
+      "name": "Bolster 3",
+      "from": [3.045, 5.77, 11.855],
+      "to": [12.955, 6.6, 12.955],
+      "faces": {
+        "east": { "texture": "#velvet", "uv": [11.855, 9.4, 12.955, 10.23] },
+        "south": { "texture": "#velvet", "uv": [3.045, 9.4, 12.955, 10.23] },
+        "west": { "texture": "#velvet", "uv": [11.855, 9.4, 12.955, 10.23] },
+        "up": { "texture": "#velvet", "uv": [3.045, 11.855, 12.955, 12.955] },
+        "down": { "texture": "#velvet", "uv": [3.045, 11.855, 12.955, 12.955] }
+      }
+    },
+    {
+      "name": "Bolster 4",
+      "from": [4.145, 5.77, 12.955],
+      "to": [11.855, 6.6, 13.775],
+      "faces": {
+        "east": { "texture": "#velvet", "uv": [12.955, 9.4, 13.775, 10.23] },
+        "south": { "texture": "#velvet", "uv": [4.145, 9.4, 11.855, 10.23] },
+        "west": { "texture": "#velvet", "uv": [12.955, 9.4, 13.775, 10.23] },
+        "up": { "texture": "#velvet", "uv": [4.145, 12.955, 11.855, 13.775] },
+        "down": { "texture": "#velvet", "uv": [4.145, 12.955, 11.855, 13.775] }
+      }
+    },
+    {
+      "name": "Buttoned cushion 0",
+      "from": [4.56, 6.6, 2.64],
+      "to": [11.44, 7, 3.46],
+      "faces": {
+        "north": { "texture": "#velvet", "uv": [4.56, 9, 11.44, 9.4] },
+        "east": { "texture": "#velvet", "uv": [2.64, 9, 3.46, 9.4] },
+        "west": { "texture": "#velvet", "uv": [2.64, 9, 3.46, 9.4] },
+        "up": { "texture": "#tuft", "uv": [2.8657, 0, 13.1343, 1.2239] }
+      }
+    },
+    {
+      "name": "Buttoned cushion 1",
+      "from": [3.46, 6.6, 3.46],
+      "to": [12.54, 7, 4.56],
+      "faces": {
+        "north": { "texture": "#velvet", "uv": [3.46, 9, 12.54, 9.4] },
+        "east": { "texture": "#velvet", "uv": [3.46, 9, 4.56, 9.4] },
+        "west": { "texture": "#velvet", "uv": [3.46, 9, 4.56, 9.4] },
+        "up": { "texture": "#tuft", "uv": [1.2239, 1.2239, 14.7761, 2.8657] }
+      }
+    },
+    {
+      "name": "Buttoned cushion 2",
+      "from": [2.64, 6.6, 4.56],
+      "to": [13.36, 7, 11.44],
+      "faces": {
+        "north": { "texture": "#velvet", "uv": [2.64, 9, 13.36, 9.4] },
+        "east": { "texture": "#velvet", "uv": [4.56, 9, 11.44, 9.4] },
+        "south": { "texture": "#velvet", "uv": [2.64, 9, 13.36, 9.4] },
+        "west": { "texture": "#velvet", "uv": [4.56, 9, 11.44, 9.4] },
+        "up": { "texture": "#tuft", "uv": [0, 2.8657, 16, 13.1343] }
+      }
+    },
+    {
+      "name": "Buttoned cushion 3",
+      "from": [3.46, 6.6, 11.44],
+      "to": [12.54, 7, 12.54],
+      "faces": {
+        "east": { "texture": "#velvet", "uv": [11.44, 9, 12.54, 9.4] },
+        "south": { "texture": "#velvet", "uv": [3.46, 9, 12.54, 9.4] },
+        "west": { "texture": "#velvet", "uv": [11.44, 9, 12.54, 9.4] },
+        "up": { "texture": "#tuft", "uv": [1.2239, 13.1343, 14.7761, 14.7761] }
+      }
+    },
+    {
+      "name": "Buttoned cushion 4",
+      "from": [4.56, 6.6, 12.54],
+      "to": [11.44, 7, 13.36],
+      "faces": {
+        "east": { "texture": "#velvet", "uv": [12.54, 9, 13.36, 9.4] },
+        "south": { "texture": "#velvet", "uv": [4.56, 9, 11.44, 9.4] },
+        "west": { "texture": "#velvet", "uv": [12.54, 9, 13.36, 9.4] },
+        "up": { "texture": "#tuft", "uv": [2.8657, 14.7761, 13.1343, 16] }
+      }
+    }
+  ]
+}

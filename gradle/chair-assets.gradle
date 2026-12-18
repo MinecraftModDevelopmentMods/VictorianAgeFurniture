@@ -1,0 +1,43 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+// Each style has a shared model. Each wood supplies the planks and trim.
+def generated = layout.buildDirectory.dir('generated/chair-resources')
+def woods = file('src/main/resources/assets/victorianagefurniture/woods.json')
+def generate = tasks.register('generateChairAssets') {
+    inputs.file(woods)
+    outputs.dir(generated)
+    doLast {
+        def root = generated.get().asFile
+        project.delete(root)
+        def assets = new File(root, 'assets/victorianagefurniture')
+        def write = { String path, Object data ->
+            File target = new File(assets, path + '.json')
+            target.parentFile.mkdirs()
+            target.setText(JsonOutput.prettyPrint(JsonOutput.toJson(data)) + '\n', 'UTF-8')
+        }
+        def names = ['itemGroup.victorianagefurniture=Victorian Age Furniture']
+        def styles = [parlour: 'Parlour Chair', stool_short: 'Short Stool',
+                      stool_tall: 'Tall Stool', armchair: 'Armchair']
+        new JsonSlurper().parse(woods).each { wood ->
+            styles.each { style, label ->
+                String id = "chair_wood_victorian_${style}_${wood.suffix}"
+                String model = "victorianagefurniture:upholstered/velvet/${id}"
+                write("blockstates/${id}", [variants: [
+                    'facing=south': [model: model], 'facing=west': [model: model, y: 90],
+                    'facing=north': [model: model, y: 180], 'facing=east': [model: model, y: 270]
+                ]])
+                String template = style == 'parlour' ? 'parlour_chair' : style
+                write("models/block/${id}", [parent: "victorianagefurniture:block/template_${template}",
+                        textures: [planks: wood.wood, trim: wood.trim, particle: wood.wood]])
+                names.add("tile.victorianagefurniture.${id}.name=${wood.name} Victorian ${label}")
+            }
+        }
+        new File(assets, 'lang').mkdirs()
+        ['en_US', 'en_GB'].each { locale ->
+            new File(assets, "lang/${locale}.lang").setText(names.join('\n') + '\n', 'UTF-8')
+        }
+    }
+}
+sourceSets.main.resources.srcDir(generate)
+eclipse.synchronizationTasks generate

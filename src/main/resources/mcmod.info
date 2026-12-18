@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "victorianagefurniture",
+    "name": "Victorian Age Furniture",
+    "description": "Victorian furniture for Minecraft.",
+    "version": "0.1.0.110021",
+    "mcversion": "1.10.2",
+    "url": "https://github.com/MinecraftModDevelopmentMods/VictorianAgeFurniture",
+    "authorList": ["SkyBlade1978"],
+    "dependencies": ["skysfurniturecore"]
+  }
+]
