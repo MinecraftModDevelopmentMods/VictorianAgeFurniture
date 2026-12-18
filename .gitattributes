@@ -5,7 +5,7 @@
 *.gradle     text diff=java
 mcmod.info   text eol=lf
 *.java       text
-*.json       text
+*.json       text eol=lf
 *.lang       text
 *.mcmeta     text eol=lf
 *.md         text

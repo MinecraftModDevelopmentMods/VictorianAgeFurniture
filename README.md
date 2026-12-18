@@ -3,8 +3,42 @@
 Victorian Age Furniture is a Minecraft Forge 1.10.2 project built on
 [Sky's Furniture Core](https://github.com/MinecraftModDevelopmentMods/SkysFurnitureCore/tree/master-1.10).
 
-The `master-1.10` branch currently provides a working Forge entry point and
-development environment. It does not add any furniture yet.
+## Phase 1 seating
+
+The Victorian Parlour Chair has a carved balloon back. The Victorian Armchair
+has a broad upholstered back, a panelled wooden reverse and two padded arms.
+The Victorian Short Stool and Victorian Tall Stool share a tufted seat with
+brass trim. The tall stool also has a footrest.
+
+Each design comes in 16 upholstery colours per wood. Search for **Victorian**
+in Creative. Red is the default and keeps the wood-only name. Other colours
+appear before the wood name.
+
+### Crafting
+
+Use a crafting table with matching planks (`P`), one carpet in your chosen
+colour (`C`) and wooden sticks (`S`). Leave the dots empty. The same recipes
+work with or without Iron Age Furniture.
+
+| Design | Top row | Middle row | Bottom row |
+| --- | :---: | :---: | :---: |
+| Parlour Chair | `P..` | `PCP` | `S.S` |
+| Short Stool | `...` | `PCP` | `S.S` |
+| Tall Stool | `PCP` | `S.S` | `S.S` |
+| Armchair | `PPP` | `PCP` | `S.S` |
+
+The Parlour Chair recipe can be mirrored. The Short Stool fits in either
+pair of adjacent rows.
+
+Right-click to sit and sneak to get up. A comparator reads strength 1 while
+the seat is occupied. Mining or picking a seat preserves its wood and
+upholstery. Parlour Chairs from the original single-colour build remain red.
+
+Oak, spruce, birch, jungle, acacia and dark oak are always available.
+Installing Biomes O' Plenty adds 16 woods, Natura adds 13, Forestry adds 29
+and Immersive Engineering adds treated wood. All three treated plank styles
+work for each design. Each integration can be disabled in
+`config/victorianagefurniture.cfg`. Keep the settings in sync on both sides.
 
 ## Building
 
@@ -27,6 +61,19 @@ Gradle builds Core from source. Add
 `-PfurnitureCoreMavenUrl=https://maven.moddev.zone/releases` to select the
 published artifacts instead. Eclipse attaches the matching Core sources.
 
+The wood names, plank inputs and textures live in
+[`woods.json`](src/main/resources/assets/victorianagefurniture/woods.json).
+Gradle's `generateChairAssets` task uses this catalogue to generate blockstates,
+wood models and English names during builds and Eclipse synchronisation.
+Core's upholstery loader selects the colour for placed and inventory models.
+VAF's velvet model loader maps that choice to the plain and tufted fabric
+textures, leaving the wood and brass unchanged.
+Edit the [model templates](src/main/resources/assets/victorianagefurniture/models/block)
+and keep their dimensions aligned with the corresponding Core seat definitions
+in [the seating classes](src/main/java/zone/moddev/mc/victorianagefurniture).
+The four styles use one block ID per wood and style. Core stores the colour
+on the item and tile, keeping block metadata available for facing.
+
 ## Eclipse
 
 Use an Eclipse workspace containing the `VictorianAgeFurniture` project.
@@ -45,6 +92,12 @@ and server directories, including its own saves and configuration.
 | --- | --- | --- | --- |
 | VAF and Core | `runClient` | `runServer` | `run/core/<side>` |
 | VAF, Core and IAF | `runClientWithIAF` | `runServerWithIAF` | `run/with-iaf/<side>` |
+
+Both clients include Just Enough Items (JEI) 3.14.7.420. In your inventory,
+search for `@victorianagefurniture` and hover over a seat. Press **R** for
+its recipe or **U** over a carpet to see its uses. Gradle verifies and maps
+JEI for development. Leave JEI out of the launch directories' `mods` folders.
+Servers and the distributed mod have no JEI dependency.
 
 The second pair appears when the IAF 0.5.0.110021 development JAR exists
 under `../../IAF110/IronAgeFurniture/build/libs-dev`. Build IAF with its

@@ -10,18 +10,25 @@ def withIaf = providers.gradleProperty('withIaf').isPresent()
 def sides = [runClient: 'client', runServer: 'server']
 def runDir = project.furnitureRunDirectory
 
+def launchLibraries = { String name, FileCollection cp ->
+    def libs = cp.minus(sourceSets.main.output)
+    if (name == 'runClient') libs = libs.minus(standardForge) + jeiClientFiles
+    libs
+}
+
 // Legacy Forge must discover mod classes and resources under the same root.
 // Gradle uses its development JAR. Eclipse uses the live project output.
 def developmentJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
 tasks.withType(JavaExec).configureEach { run ->
     if (sides.containsKey(run.name)) {
         dependsOn developmentJar
+        if (run.name == 'runClient') dependsOn jeiClientFiles
         maxHeapSize = run.name == 'runClient' ? '4G' : '2G'
         if (run.name == 'runServer') standardInput = System.in
         doFirst {
             if (withIaf && !iafJar.isFile()) throw new GradleException("Missing IAF development JAR: ${iafJar}")
             runDir(sides[run.name], withIaf).mkdirs()
-            classpath = files(developmentJar, classpath.minus(sourceSets.main.output), withIaf ? [iafJar] : [])
+            classpath = files(developmentJar, launchLibraries(run.name, classpath), withIaf ? [iafJar] : [])
         }
     }
 }
@@ -81,7 +88,7 @@ tasks.register('configureEclipseBuildship') {
 
 // Keep ForgeGradle's launcher and environment, but exclude test and compile-only dependencies.
 def archiveList = { String taskName ->
-    tasks.named(taskName, JavaExec).get().classpath.minus(sourceSets.main.output).files
+    launchLibraries(taskName, tasks.named(taskName, JavaExec).get().classpath).files
             .collect { it.canonicalFile }.unique().sort { it.path }
 }
 def launchFile = { String taskName ->
@@ -126,7 +133,7 @@ def generateLaunch = { File template, File output, String name, String side, boo
 
 tasks.register('isolateEclipseProductionRuns') {
     group = 'ide'
-    dependsOn 'genEclipseRuns', 'configureEclipseBuildship', furnitureCoreDevFiles
+    dependsOn 'genEclipseRuns', 'configureEclipseBuildship', furnitureCoreDevFiles, jeiClientFiles
     doLast {
         if (!iafJar.isFile()) {
             if (withIaf || providers.gradleProperty('iafDeobfJar').isPresent()) {
@@ -179,6 +186,10 @@ tasks.register('verifyEclipseProductionClasspath') {
                 }
                 def libs = entries.findAll { it.@externalArchive }.collect { file(it.@externalArchive) }
                 def expected = archiveList(name) + (includeIaf ? [iafJar] : [])
+                if (libs.count { it.name.startsWith('jei_') } != (side == 'client' ? 1 : 0) ||
+                        libs.contains(standardForge.singleFile.canonicalFile) != (side == 'server')) {
+                    throw new GradleException("JEI and its Forge access rules belong only on the client in ${launch.name}")
+                }
                 if (libs != expected || !libs.contains(furnitureCoreDevFiles.singleFile.canonicalFile) ||
                         entries.count { it.@projectName == project.name } != 1 ||
                         entries.count { it.@containerPath == java8 } != 1 ||

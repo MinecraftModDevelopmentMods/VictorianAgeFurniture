@@ -1,0 +1,50 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
+
+// Keep JEI off the mod's compile, runtime and server classpaths.
+def coordinate = "mezz.jei:jei_${minecraft_version}:${jei_version}"
+def jei = configurations.detachedConfiguration(dependencies.create(coordinate))
+jei.transitive = false
+def verifyJei = tasks.register('verifyJei') {
+    group = 'verification'
+    inputs.files(jei)
+    inputs.property 'sha256', project.jei_sha256
+    doLast {
+        def digest = MessageDigest.getInstance('SHA-256').digest(jei.singleFile.bytes).encodeHex().toString()
+        if (digest != project.jei_sha256) throw new GradleException("Checksum mismatch for ${coordinate}")
+    }
+}
+
+def client = layout.buildDirectory.dir('jei')
+def mappedJei = renamer.classes('mapJei') {
+    dependsOn verifyJei
+    input.set(layout.file(providers.provider { jei.singleFile }))
+    map.from minecraft.dependency.toSrgFile
+    libraries.setFrom(configurations.runtimeClasspath)
+    reverse = true
+    legacyAccessTransformers = true
+    output.set(client.map { it.file("jei_${minecraft_version}-${jei_version}.jar") })
+}
+
+// Forge 1.10 skips mod access transformers in development. Apply JEI's
+// stable/29 rules to a private client copy, leaving the shared Forge JAR intact.
+def forgeName = "forge-${minecraft_version}-${forge_version}-${mapping_channel}-${mapping_version}.jar"
+ext.standardForge = configurations.runtimeClasspath.filter { it.name == forgeName }
+def clientForge = client.map { it.file(forgeName) }
+def rules = file('gradle/ide/jei_at.cfg')
+def prepareJeiForge = tasks.register('prepareJeiForge', JavaExec) {
+    group = 'ide'
+    inputs.files standardForge
+    inputs.file rules
+    outputs.file clientForge
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = configurations.runtimeClasspath
+    mainClass = 'net.minecraftforge.fml.common.asm.transformers.AccessTransformer'
+    args clientForge.get().asFile.absolutePath, rules.absolutePath
+    doFirst {
+        Files.copy(standardForge.singleFile.toPath(), clientForge.get().asFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
+ext.jeiClientFiles = files(mappedJei, prepareJeiForge)

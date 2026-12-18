@@ -58,9 +58,19 @@ repositories {
     maven fg.minecraftLibsMaven
     mavenCentral()
     maven { url = 'https://libraries.minecraft.net/' }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'BlameJared'
+                url = 'https://maven.blamejared.com/'
+            }
+        }
+        filter { includeGroup('mezz.jei') }
+    }
 }
 
 apply from: 'gradle/furniture-core.gradle'
+apply from: 'gradle/chair-assets.gradle'
 
 dependencies {
     implementation furnitureCoreDevFiles
@@ -110,7 +120,8 @@ def verifyArtifact = tasks.register('verifyVafArtifact') {
             }
             if (!zip.getEntry('zone/moddev/mc/victorianagefurniture/VictorianAgeFurniture.class') ||
                     !zip.getEntry('pack.mcmeta') || zip.entries().any {
-                        it.name ==~ /(?:zone\/moddev\/mc|assets)\/(?:skysfurniturecore|ironagefurniture)\/.*/
+                        it.name ==~ /(?:zone\/moddev\/mc|assets)\/(?:skysfurniturecore|ironagefurniture)\/.*/ ||
+                                it.name.startsWith('mezz/jei/') || it.name.startsWith('assets/jei/')
                     }) {
                 throw new GradleException('Check VAF entry point, resources and dependency isolation')
             }
@@ -119,4 +130,5 @@ def verifyArtifact = tasks.register('verifyVafArtifact') {
 }
 tasks.named('check') { dependsOn verifyArtifact }
 
+apply from: 'gradle/ide/jei.gradle'
 apply from: 'gradle/ide/eclipse.gradle'
