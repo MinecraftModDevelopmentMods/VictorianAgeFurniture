@@ -3,11 +3,11 @@
 *.bat        text eol=crlf
 #*.bat        text eol=lf
 *.gradle     text diff=java
-mcmod.info   text
+mcmod.info   text eol=lf
 *.java       text
 *.json       text
 *.lang       text
-*.mcmeta     text
+*.mcmeta     text eol=lf
 *.md         text
 *.properties text
 gradlew      text eol=lf

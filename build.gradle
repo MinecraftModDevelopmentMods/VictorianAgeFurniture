@@ -1,0 +1,122 @@
+import groovy.json.JsonSlurper
+import java.util.zip.ZipFile
+import org.gradle.jvm.toolchain.JvmVendorSpec
+
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'net.minecraftforge.renamer' version '1.1.5'
+    id 'net.minecraftforge.gradle' version '7.0.34'
+}
+
+group = project.mod_group
+version = project.mod_version
+base.archivesName = project.mod_archive_name
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(project.java_version as int)
+    toolchain.vendor = JvmVendorSpec.ADOPTIUM
+    withSourcesJar()
+    withJavadocJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addBooleanOption('notimestamp', true)
+}
+
+def runRoot = file(providers.gradleProperty('runDirectory').getOrElse('run'))
+ext.furnitureRunDirectory = { String side, boolean includeIaf ->
+    new File(runRoot, "${includeIaf ? 'with-iaf' : 'core'}/${side}")
+}
+def launchWithIaf = providers.gradleProperty('withIaf').isPresent()
+
+minecraft {
+    mappings channel: project.mapping_channel, version: project.mapping_version
+    runs {
+        configureEach {
+            workingDir.convention layout.projectDirectory.dir(furnitureRunDirectory(name, launchWithIaf).absolutePath)
+            systemProperty 'forge.logging.console.level', 'info'
+        }
+        register('client')
+        register('server') {
+            args '--nogui'
+            // Eclipse and Gradle supply standard streams. Forge's terminal appender
+            // is unavailable in the mapped development environment.
+            systemProperty 'log4j.configurationFile', 'log4j2.xml'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+    maven { url = 'https://libraries.minecraft.net/' }
+}
+
+apply from: 'gradle/furniture-core.gradle'
+
+dependencies {
+    implementation furnitureCoreDevFiles
+    implementation minecraft.dependency("net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.named('processResources') {
+    exclude '**/.gitkeep'
+}
+
+tasks.withType(Jar).configureEach {
+    exclude '**/.gitkeep'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.named('jar', Jar) {
+    archiveClassifier = 'deobf'
+    destinationDirectory = layout.buildDirectory.dir('libs-dev')
+    manifest.attributes('Implementation-Title': project.mod_name,
+            'Implementation-Version': project.version, 'Implementation-Vendor': project.mod_authors)
+}
+
+def releaseJar = renamer.classes(tasks.named('jar', Jar)) {
+    map.from minecraft.dependency.toSrgFile
+    libraries.from furnitureCoreDevFiles
+    archiveClassifier = null
+    output = layout.buildDirectory.file("libs/${base.archivesName.get()}-${project.version}.jar")
+}
+tasks.named('assemble') { dependsOn releaseJar }
+
+tasks.named('test') { inputs.file('gradle.properties') }
+
+def verifyArtifact = tasks.register('verifyVafArtifact') {
+    group = 'verification'
+    dependsOn releaseJar
+    def runtime = layout.buildDirectory.file("libs/${base.archivesName.get()}-${project.version}.jar")
+    inputs.file(runtime)
+    doLast {
+        new ZipFile(runtime.get().asFile).withCloseable { zip ->
+            def metadata = new JsonSlurper().parse(zip.getInputStream(zip.getEntry('mcmod.info')))[0]
+            if (metadata.modid != project.mod_id || metadata.name != project.mod_name ||
+                    metadata.version != project.version || metadata.mcversion != project.minecraft_version ||
+                    metadata.dependencies != ['skysfurniturecore']) {
+                throw new GradleException('mcmod.info must match VAF and require only Sky’s Furniture Core')
+            }
+            if (!zip.getEntry('zone/moddev/mc/victorianagefurniture/VictorianAgeFurniture.class') ||
+                    !zip.getEntry('pack.mcmeta') || zip.entries().any {
+                        it.name ==~ /(?:zone\/moddev\/mc|assets)\/(?:skysfurniturecore|ironagefurniture)\/.*/
+                    }) {
+                throw new GradleException('Check VAF entry point, resources and dependency isolation')
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn verifyArtifact }
+
+apply from: 'gradle/ide/eclipse.gradle'
